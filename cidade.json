@@ -1,0 +1,14 @@
+{
+  "nome_do_site": "PT no Brejo",
+  "frase": "O raio-X da Câmara de Brejo do Piauí.",
+  "cidade": "Brejo do Piauí",
+  "uf": "PI",
+  "endereco_do_sistema": "https://sapl.brejodopiaui.pi.leg.br",
+  "endereco_do_site": "https://ptnobrejo.org",
+  "responsavel": "Gabriel Damasceno",
+  "salario_mensal": 5000,
+  "lei_do_salario": "Resolução nº 1/2024",
+  "link_da_lei": "https://sapl.brejodopiaui.pi.leg.br/norma/266",
+  "apelidos": {},
+  "obs_salario": "É o valor base de vereador. Presidente, vice e secretário ganham mais, e em janeiro de 2026 houve reajuste de 4,68%, então a conta real é maior."
+}
