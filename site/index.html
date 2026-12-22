@@ -329,7 +329,7 @@ $('marca').innerHTML='<span class="wm"></span>'; $('marca').firstChild.innerHTML
 {const im=new Image(); im.alt=C.nome_do_site; im.onload=()=>$('marca').replaceChildren(im); im.src='logo.png'} // se existir logo.png na pasta, ele entra no lugar do nome
 $('h-v').textContent=`Os ${V.length} vereadores`;
 if(!D.rep.length)$('sec-r').hidden=true;
-$('quem').textContent=`${C.nome_do_site} é um projeto independente de ${C.responsavel}, sem vínculo com a Câmara, com a Prefeitura ou com partido. O nome do site é uma sátira.`;
+$('quem').textContent=`${C.nome_do_site} é um projeto independente de ${C.responsavel}, sem vínculo com a Câmara, com a Prefeitura ou com partido.${C.satira?' O nome do site é uma sátira.':''}`;
 const svg=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICON={
  pin:'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -581,7 +581,7 @@ render();
 
 /* ---------- método ---------- */
 $('m-pres').textContent=`Conta quem a Câmara registrou como presente em cada sessão. Foram ${D.sess.length} sessões até ${dt(D.ult.replace(/-/g,''))}. ${D.semreg.length} sessões ficaram de fora porque o sistema não registrou a presença de ninguém nelas.${D.semjust?' A Câmara não lançou nenhuma justificativa de ausência no sistema, então não dá para saber o motivo de cada uma.':''}`;
-if(!TEMSAL)$('c-sal').hidden=true; else $('m-sal').innerHTML=`O valor foi fixado pela <a href="${esc(D.sal.u)}">${esc(D.sal.lei)}</a>. É o valor bruto, sem descontos. ${esc(D.sal.obs||'')} O contador do topo é uma estimativa: ${V.length} salários por mês, proporcional ao tempo desde a posse, sem 13º nem outros pagamentos.`;
+if(!TEMSAL)$('c-sal').hidden=true; else $('m-sal').innerHTML=`O valor ${D.sal.lei?`foi fixado pela ${D.sal.u?`<a href="${esc(D.sal.u)}">${esc(D.sal.lei)}</a>`:esc(D.sal.lei)}`:"é o que está na lei municipal"}. É o valor bruto, sem descontos. ${esc(D.sal.obs||'')} O contador do topo é uma estimativa: ${V.length} salários por mês, proporcional ao tempo desde a posse, sem 13º nem outros pagamentos.`;
 $('m-vot').textContent=`Só entram as votações em que o sistema registra o voto de cada um: ${nf(D.nvot)} desde a posse. Em ${nf(D.unan)} delas, todos votaram igual.`;
 $('rod').textContent=`Fonte: sistema legislativo da Câmara Municipal de ${C.cidade}-${C.uf} (${C.base.replace('https://','')}). Coleta de ${dt(D.ger.replace(/-/g,''))}.`;
 </script>
